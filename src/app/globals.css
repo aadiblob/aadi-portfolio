@@ -127,7 +127,7 @@ button { font: inherit; color: inherit; }
 .contact-modal {
   position: relative;
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
+  grid-template-columns: 210px minmax(0, 1fr);
   gap: clamp(1.8rem, 4vw, 4rem);
   width: min(100%, 760px);
   padding: clamp(2rem, 5vw, 4.5rem);
@@ -157,16 +157,17 @@ button { font: inherit; color: inherit; }
 
 .contact-modal-headshot {
   position: relative;
-  width: 148px;
-  aspect-ratio: 4 / 5;
+  width: 210px;
+  aspect-ratio: 1;
   align-self: center;
   overflow: hidden;
+  border-radius: 50%;
   background: var(--bg-soft);
 }
 
 .contact-modal-headshot img {
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center top;
   filter: saturate(.8) contrast(1.04);
 }
 
@@ -791,7 +792,7 @@ button { font: inherit; color: inherit; }
     padding: 3.25rem 1.25rem 2rem;
     overflow-y: auto;
   }
-  .contact-modal-headshot { width: 112px; }
+  .contact-modal-headshot { width: 210px; }
   .contact-modal-content h2 { font-size: 2.4rem; }
   .contact-modal-links { margin-top: 1.4rem; }
   .contact-modal-resume { margin-top: 1.7rem; }

@@ -79,7 +79,8 @@ export function ContactModal({ onClose }: ContactModalProps) {
             src="/images/aaditya-patil-headshot.webp"
             alt="Aaditya Patil"
             fill
-            sizes="(max-width: 620px) 112px, 148px"
+            sizes="210px"
+            quality={95}
           />
         </div>
 
