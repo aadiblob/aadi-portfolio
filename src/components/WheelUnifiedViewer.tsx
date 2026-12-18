@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CSSProperties, useMemo, useState } from "react";
 import { WheelModel, WheelRenderMode } from "./WheelModel";
+import { SegmentedControl } from "./SegmentedControl";
 import styles from "./WheelUnifiedViewer.module.css";
 
 type Iteration = "V1" | "V3";
@@ -35,6 +36,11 @@ const ITERATIONS = {
     nodes: "71,153",
   },
 } as const;
+
+const iterationOptions = (Object.keys(ITERATIONS) as Iteration[]).map((value) => ({
+  value, label: `${value} · ${ITERATIONS[value].label}`,
+}));
+const viewOptions = VIEWS.map(({ label }, value) => ({ value, label }));
 
 const DESCRIPTIONS: Record<Iteration, Record<ViewMode, string>> = {
   V1: {
@@ -81,20 +87,7 @@ export function WheelUnifiedViewer() {
       <div className={styles.controls}>
         <div className={styles.iterationControl} aria-label="Select wheel iteration">
           <span className={styles.controlLabel}>Iteration</span>
-          <div className={styles.iterationButtons}>
-            {(Object.keys(ITERATIONS) as Iteration[]).map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={iteration === item ? styles.activeIteration : ""}
-                aria-pressed={iteration === item}
-                onClick={() => setIteration(item)}
-              >
-                <strong>{item}</strong>
-                <span>{ITERATIONS[item].label}</span>
-              </button>
-            ))}
-          </div>
+          <SegmentedControl label="Wheel iteration" options={iterationOptions} value={iteration} onChange={setIteration} />
         </div>
 
         <div className={styles.viewControl} style={sliderStyle}>
@@ -113,18 +106,7 @@ export function WheelUnifiedViewer() {
             onChange={(event) => setViewIndex(Number(event.target.value))}
             aria-valuetext={VIEWS[viewIndex].label}
           />
-          <div className={styles.viewLabels}>
-            {VIEWS.map((item, index) => (
-              <button
-                type="button"
-                key={item.key}
-                className={viewIndex === index ? styles.activeView : ""}
-                onClick={() => setViewIndex(index)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl className={styles.viewLabels} label="Wheel view mode" options={viewOptions} value={viewIndex} onChange={setViewIndex} />
         </div>
       </div>
 

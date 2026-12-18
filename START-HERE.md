@@ -6,7 +6,7 @@ This folder is the first working visual template for the portfolio.
 
 Install:
 
-- Node.js 22 LTS
+- Node.js 24
 - Git for Windows
 
 Then restart VS Code or your terminal.
@@ -22,17 +22,49 @@ Then restart VS Code or your terminal.
 ## 3. Install and run
 
 ```powershell
-npm install
-npm run dev
+node --version
+where.exe node
+where.exe npm
 ```
 
-Open the local address shown in the terminal, normally:
+If an older Node installation appears first, prepend the directory containing the
+Node 24 `node.exe` and `npm.cmd` for this terminal. For the side-by-side Windows
+installation, update the directory below to match the Node 24 folder on your machine.
 
-```text
-http://localhost:3000
+```powershell
+$node24Dir = Join-Path $env:LOCALAPPDATA 'Programs\node-v24.22.1-win-x64'
+$env:Path = "$node24Dir;$env:Path"
+node --version
+npm.cmd --version
 ```
 
-Stop the server with `Ctrl + C`.
+Use `npm.cmd ci` for a fresh dependency install from the lockfile. Then start the
+local Webpack server.
+
+```powershell
+npm.cmd run dev
+```
+
+Open the local address shown in the terminal, normally `http://localhost:3000`.
+Next.js compiles the homepage on the first request after startup.
+
+If the homepage stays on `Compiling /`, stop the server with `Ctrl + C` and move
+the generated development cache aside before restarting.
+
+```powershell
+if (Test-Path -LiteralPath '.next/dev') {
+    Rename-Item -LiteralPath '.next/dev' -NewName "dev-backup-$(Get-Date -Format yyyyMMddHHmmss)"
+}
+npm.cmd run dev
+```
+
+To run the Webpack production build from Windows PowerShell, use Git Bash as the
+npm script shell for this invocation. The build command uses POSIX syntax to set
+`NODE_OPTIONS`.
+
+```powershell
+npm.cmd --script-shell="C:\Program Files\Git\bin\bash.exe" run build
+```
 
 ## 4. Test the Cloudflare runtime
 

@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding-top: clamp(8rem, 14vh, 11rem);
+  padding-top: calc(clamp(8rem, 14vh, 11rem) - var(--site-header-height));
   padding-bottom: 0;
   overflow: hidden;
 }
@@ -168,7 +168,7 @@
 }
 
 @media (max-width: 560px) {
-  .hero { padding-top: 7rem; padding-bottom: 0; }
+  .hero { padding-top: calc(7rem - var(--site-header-height)); padding-bottom: 0; }
   .heroVisual { margin-top: 2.25rem; }
   .name { font-size: clamp(3.15rem, 16vw, 5.4rem); }
   .photo { aspect-ratio: 1 / 1; }

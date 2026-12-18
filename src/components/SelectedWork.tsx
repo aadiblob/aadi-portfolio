@@ -4,10 +4,11 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
 
 const projects = [
-  { number: "01", title: "Wheel Structural Optimization", meta: "ANSYS · Onshape · FEA" },
-  { number: "02", title: "Roots Supercharger", meta: "CAD · Assembly · CFD" },
-  { number: "03", title: "Subsonic Aircraft CFD", meta: "Fluent · Aerodynamics · MATLAB" },
-  { number: "04", title: "Japanese Joinery Modular Bedframe", meta: "Product design · Design for disassembly" },
+  { number: "01", title: "Wheel Structural Optimization", meta: "ANSYS · Onshape · FEA", href: "#wheel" },
+  { number: "02", title: "Roots Supercharger", meta: "CAD · Assembly · CFD", href: "#supercharger" },
+  { number: "03", title: "Coffee Maker Reverse Engineering", meta: "Parametric CAD Modeling & Assembly Reconstruction.", href: "#coffee-maker" },
+  { number: "04", title: "Subsonic Aircraft CFD", meta: "Fluent · Aerodynamics · MATLAB", href: "#aircraft-cfd" },
+  { number: "05", title: "Japanese Joinery Modular Bedframe", meta: "Product design · Design for disassembly", href: "#bed-frame" },
 ];
 
 const containerVariants = {
@@ -59,11 +60,11 @@ export function SelectedWork() {
         initial={false}
         animate={state}
       >
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <motion.a
             key={project.number}
             className="project-index-row"
-            href={index === 0 ? "#wheel" : index === 1 ? "#supercharger" : index === 2 ? "#aircraft-cfd" : "#bed-frame"}
+            href={project.href}
             variants={rowVariants}
           >
             <span className="project-index-number">{project.number}</span>
