@@ -43,7 +43,7 @@ export function Navigation() {
             </a>
           ))}
           <a
-            href="/aaditya-patil-resume.pdf"
+            href="/Aaditya_Patil_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >

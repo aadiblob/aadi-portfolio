@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 import { BedFrameModel } from "./BedFrameModel";
+import { SegmentedControl } from "./SegmentedControl";
 import styles from "./BedFrameSection.module.css";
 
 const metrics = ["13 wood members", "9 longitudinal slats", "4 notched supports", "54 × 75 in assembled envelope"];
+const configurations = [
+  { value: "assembled", label: "Assembled" },
+  { value: "packed", label: "Packed flat" },
+] as const;
 
 const rationale = [
   { number: "01", title: "Reduced flex", text: "The longitudinal 2×4 members are oriented on edge. For the same rectangular member, this produces approximately four times the second moment of area about the relevant bending axis compared with laying it flat." },
@@ -19,7 +24,7 @@ export function BedFrameSection() {
   return (
     <section className={styles.section} id="bed-frame">
       <div className={`${styles.header} section-shell`}>
-        <p className={styles.eyebrow}>04 / Product design</p>
+        <p className={styles.eyebrow}>05 / Product design</p>
         <div className={styles.titleRow}>
           <h2>Japanese Joinery<br />Modular Bedframe</h2>
           <p>A fastener-free furniture concept inspired by Japanese joinery and developed for student housing, using standard lumber and notched supports to reduce part count, simplify transportation, and create a straightforward assembly.</p>
@@ -34,16 +39,14 @@ export function BedFrameSection() {
             <span>{packed ? "Packed" : "Assembled"}</span>
           </div>
           <span className={styles.hint}>Drag to inspect</span>
-          <button
-            type="button"
-            className={styles.toggle}
-            aria-pressed={packed}
+          <SegmentedControl
+            className={styles.configuration}
+            label="Bedframe configuration"
+            options={configurations}
+            value={packed ? "packed" : "assembled"}
             disabled={transitioning}
-            onClick={() => setPacked((value) => !value)}
-          >
-            <span>{packed ? "EXPAND FRAME" : "PACK FLAT"}</span>
-            <span className={styles.buttonMark} aria-hidden="true">{packed ? "−" : "+"}</span>
-          </button>
+            onChange={(configuration) => setPacked(configuration === "packed")}
+          />
         </div>
       </div>
 

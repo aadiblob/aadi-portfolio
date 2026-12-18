@@ -10,7 +10,7 @@ export function HeroProfile() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className={`${styles.hero} section-shell`} id="top">
+    <section className={`${styles.hero} section-shell`}>
       <div className={styles.construction} aria-hidden="true">
         <motion.span
           className={styles.horizontalLine}

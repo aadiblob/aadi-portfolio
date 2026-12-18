@@ -1,0 +1,63 @@
+.control {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .25rem;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pill {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-radius: 999px;
+  background: #262626;
+  pointer-events: none;
+  transition: transform 250ms cubic-bezier(.22, .61, .36, 1),
+    width 250ms cubic-bezier(.22, .61, .36, 1),
+    height 250ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.option {
+  position: relative;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .55rem .9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 250ms ease;
+}
+
+.control:not([data-measured]) .option[data-selected="true"] {
+  background: #262626;
+}
+
+.option:hover,
+.option[data-selected="true"] {
+  color: #fff;
+}
+
+.option:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: -3px;
+}
+
+.option[aria-disabled="true"] { cursor: wait; }
+
+@media (max-width: 640px) {
+  .option { padding-inline: .7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option,
+  .pill { transition: none; }
+}

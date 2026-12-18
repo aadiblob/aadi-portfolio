@@ -9,6 +9,7 @@
   --line-soft: rgba(255, 255, 255, 0.075);
   --max-width: 1600px;
   --page-pad: clamp(1.2rem, 4vw, 4.8rem);
+  --site-header-height: 3.5rem;
 }
 
 * { box-sizing: border-box; }
@@ -59,9 +60,9 @@ button { font: inherit; color: inherit; }
 
 /* NAV */
 .site-nav {
-  position: fixed;
-  inset: 0 0 auto;
+  position: relative;
   z-index: 100;
+  min-height: var(--site-header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -717,9 +718,10 @@ button { font: inherit; color: inherit; }
 }
 
 .minimal-footer {
+  --footer-row-height: calc(1lh + .125rem);
+
   display: flex;
-  justify-content: space-between;
-  gap: 2rem;
+  min-height: calc(4rem + var(--footer-row-height) + 1px);
   padding-top: 1.5rem;
   padding-bottom: 2.5rem;
   border-top: 1px solid var(--line);
@@ -729,10 +731,7 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
 }
 
-.minimal-footer > div,
-.minimal-footer-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
-.minimal-footer-links a { color: var(--muted); }
-.minimal-footer-links a:hover { color: var(--text); }
+.minimal-footer > div { display: flex; gap: 1.4rem; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
   .construction-line-y { right: 12%; }
@@ -776,12 +775,13 @@ button { font: inherit; color: inherit; }
 @media (max-width: 620px) {
   :root { --page-pad: 1rem; }
 
-  .site-nav { padding-top: 1rem; padding-bottom: 1rem; }
-  .site-nav nav { gap: .85rem; }
+  :root { --site-header-height: 2.75rem; }
+  .site-nav { gap: clamp(.5rem, 3vw, 2rem); padding-top: 1rem; padding-bottom: 1rem; }
+  .site-nav nav { gap: clamp(.55rem, 2vw, .85rem); }
   .site-nav nav a,
   .site-nav nav button { font-size: .57rem; }
-  .nav-name { flex-basis: 105px; width: 105px; }
-  .nav-name img { width: 105px; }
+  .nav-name { flex-basis: clamp(89px, 27vw, 105px); width: clamp(89px, 27vw, 105px); }
+  .nav-name img { width: 100%; }
 
   .contact-modal-backdrop { padding: 1rem; }
   .contact-modal {
@@ -816,7 +816,10 @@ button { font: inherit; color: inherit; }
   .case-viewer { min-height: 50svh; }
   .case-result strong { font-size: 4.2rem; }
 
-  .minimal-footer { flex-direction: column; }
+  .minimal-footer {
+    /* Keep the space previously occupied by the stacked link row and its gap. */
+    padding-bottom: calc(4.5rem + var(--footer-row-height));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

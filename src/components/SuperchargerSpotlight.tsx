@@ -3,7 +3,13 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { SuperchargerModel } from "./SuperchargerModel";
+import { SegmentedControl } from "./SegmentedControl";
 import styles from "./SuperchargerSpotlight.module.css";
+
+const assemblyViews = [
+  { value: "assembled", label: "Assembled" },
+  { value: "exploded", label: "Exploded" },
+] as const;
 
 export function SuperchargerSpotlight() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,11 +23,6 @@ export function SuperchargerSpotlight() {
 
   const modelY = useTransform(scrollYProgress, [0, 1], [28, -28]);
   const copyY = useTransform(scrollYProgress, [0, 1], [18, -24]);
-
-  const toggleExploded = () => {
-    if (!exploded) setEngaged(false);
-    setExploded((current) => !current);
-  };
 
   const toggleEngaged = () => {
     if (exploded) return;
@@ -75,23 +76,21 @@ export function SuperchargerSpotlight() {
           <SuperchargerModel exploded={exploded} engaged={engaged} modelScale={1.05} />
 
           <div className={styles.actionBar}>
-            <button
-              type="button"
-              className={`${styles.explodeButton} ${exploded ? styles.explodeButtonActive : ""}`}
-              aria-pressed={exploded}
-              onClick={toggleExploded}
-            >
-              <span>{exploded ? "Assemble" : "Explode"}</span>
-              <span className={styles.buttonMark} aria-hidden="true">
-                {exploded ? "−" : "+"}
-              </span>
-            </button>
+            <SegmentedControl
+              label="Supercharger assembly view"
+              options={assemblyViews}
+              value={exploded ? "exploded" : "assembled"}
+              onChange={(view) => {
+                if (view === "exploded") setEngaged(false);
+                setExploded(view === "exploded");
+              }}
+            />
 
-            {!exploded && (
               <button
                 type="button"
                 className={`${styles.engageButton} ${engaged ? styles.engageButtonActive : ""}`}
                 aria-pressed={engaged}
+                data-hidden={exploded || undefined}
                 onClick={toggleEngaged}
               >
                 <span>{engaged ? "Stop" : "Engage"}</span>
@@ -99,7 +98,6 @@ export function SuperchargerSpotlight() {
                   {engaged ? "■" : "▶"}
                 </span>
               </button>
-            )}
           </div>
         </motion.div>
       </div>

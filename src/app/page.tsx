@@ -1,5 +1,6 @@
 import { AircraftCFDSection } from "@/components/AircraftCFDSection";
 import { BedFrameSection } from "@/components/BedFrameSection";
+import { CoffeeMakerSection } from "@/components/CoffeeMakerSection";
 import { ContactFooter } from "@/components/ContactFooter";
 import { DesignPractice } from "@/components/DesignPractice";
 import { HeroProfile } from "@/components/HeroProfile";
@@ -12,7 +13,7 @@ import { WheelUnifiedViewer } from "@/components/WheelUnifiedViewer";
 
 export default function Home() {
   return (
-    <main>
+    <main id="top">
       <ScrollProgress />
       <Navigation />
       <HeroProfile />
@@ -21,6 +22,7 @@ export default function Home() {
       <WheelSpotlight />
       <WheelUnifiedViewer />
       <SuperchargerSpotlight />
+      <CoffeeMakerSection />
       <AircraftCFDSection />
       <BedFrameSection />
       <ContactFooter />

@@ -1,0 +1,153 @@
+.section {
+  --case-copy: #aaa9a3;
+  padding-block: clamp(4rem, 8vw, 8rem);
+  scroll-margin-top: 3rem;
+}
+
+.header {
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.projectHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(1.6rem, 3.8vw, 3.6rem);
+}
+
+.subtitle {
+  margin: .9rem 0 0;
+  color: var(--case-copy);
+  font-size: clamp(.86rem, 1.35vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.projectHeading h2 {
+  margin: 0;
+  font-size: clamp(2.65rem, 5.72vw, 5.35rem);
+  font-weight: 400;
+  line-height: .97;
+  letter-spacing: -.07em;
+  text-wrap: balance;
+}
+
+.date {
+  flex: none;
+  margin: 0 0 .3rem;
+  color: var(--case-copy);
+  font-size: .78rem;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.details > section,
+.documentation {
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.section h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.details p,
+.documentation p,
+.contributions li {
+  color: var(--case-copy);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+.overview p {
+  max-width: 57ch;
+}
+
+.scope {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1.7rem 0 0;
+}
+
+.scope > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .42rem;
+}
+
+.scope dt {
+  color: var(--case-copy);
+  font-size: .74rem;
+}
+
+.scope dd {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.4rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.contributions ul {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.documentation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  margin-top: clamp(2.75rem, 6vw, 5.25rem);
+}
+
+.documentation p {
+  margin: .45rem 0 0;
+}
+
+.documentActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.45rem;
+}
+
+.documentActions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  font-size: .8rem;
+}
+
+.documentActions a:hover,
+.documentActions a:focus-visible {
+  border-color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .projectHeading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .date {
+    text-align: left;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+}

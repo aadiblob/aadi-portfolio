@@ -2,16 +2,17 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
+import { SegmentedControl } from "./SegmentedControl";
 import styles from "./AircraftCFDSection.module.css";
 
 type StageId = "overview" | "preprocessing" | "inviscid" | "viscous";
 type ResultId = "pressure" | "velocity" | "streamlines";
 
-const stages: { id: StageId; number: string; label: string }[] = [
-  { id: "overview", number: "01", label: "Overview" },
-  { id: "preprocessing", number: "02", label: "Preprocessing" },
-  { id: "inviscid", number: "03", label: "Inviscid Results" },
-  { id: "viscous", number: "04", label: "Viscous Results" },
+const stageOptions: { value: StageId; label: string }[] = [
+  { value: "overview", label: "Overview" },
+  { value: "preprocessing", label: "Preprocessing" },
+  { value: "inviscid", label: "Inviscid Results" },
+  { value: "viscous", label: "Viscous Results" },
 ];
 
 const overviewFacts = [
@@ -28,6 +29,13 @@ const prepSteps = [
   { title: "Geometry preparation", text: "The coordinate-based profile was recreated and aligned in ANSYS DesignModeler before the external flow domain was defined.", visual: "/images/aircraft/airfoil-geometry.webp" },
   { title: "Mesh and inflation", text: "An unstructured triangular mesh used local refinement and boundary-layer inflation near the airfoil surface.", visual: "/images/aircraft/mesh-detail-wide.webp" },
 ];
+
+const prepOptions = prepSteps.map(({ title }, value) => ({ value, label: title }));
+const resultOptions = [
+  { value: "pressure", label: "Pressure" },
+  { value: "velocity", label: "Velocity" },
+  { value: "streamlines", label: "Streamlines" },
+] as const;
 
 const coefficients = {
   inviscid: { cd: ["0.00333", "0.006946", "0.01697", "0.051029", "0.11479"], cl: ["0.1936", "0.8453", "1.1972", "1.1648", "1.1818"] },
@@ -52,7 +60,7 @@ export function AircraftCFDSection() {
     <section className={styles.section} id="aircraft-cfd">
       <div className={`${styles.intro} section-shell`}>
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="project-label">03 / Team aircraft design and CFD study</p>
+          <p className="project-label">04 / Team aircraft design and CFD study</p>
           <h2>Subsonic aircraft CFD</h2>
           <p className={styles.summary}>A team-based design and analysis study of a conceptual midsize business jet inspired by the Cessna Citation II Bravo. The study combined aircraft sizing, NACA 23012 airfoil selection, aerodynamic estimates, CFD comparisons, and a simplified structural wing analysis.</p>
         </motion.div>
@@ -63,17 +71,22 @@ export function AircraftCFDSection() {
       </div>
 
       <div className={`${styles.caseStudy} section-shell`}>
-        <div className={styles.stageNav} role="tablist" aria-label="Aircraft CFD case study stages">
-          {stages.map((item) => <button key={item.id} type="button" role="tab" aria-selected={stage === item.id} aria-controls="aircraft-stage-panel" onClick={() => setStage(item.id)} className={stage === item.id ? styles.active : undefined}><span>{item.number}</span>{item.label}</button>)}
+        <SegmentedControl
+          label="Aircraft CFD case study stages"
+          options={stageOptions}
+          value={stage}
+          onChange={setStage}
+          panelId="aircraft-stage-panel"
+        />
+        <div id="aircraft-stage-panel" role="tabpanel" tabIndex={0} aria-labelledby={`aircraft-stage-panel-tab-${stage}`} className={styles.panel}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={stage} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reduceMotion ? 0.01 : 0.3 }}>
+              {stage === "overview" && <Overview />}
+              {stage === "preprocessing" && <Preprocessing active={prep} setActive={setPrep} />}
+              {resultStage && <Results model={stage} result={result} setResult={setResult} />}
+            </motion.div>
+          </AnimatePresence>
         </div>
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div id="aircraft-stage-panel" role="tabpanel" key={stage} className={styles.panel} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reduceMotion ? 0.01 : 0.3 }}>
-            {stage === "overview" && <Overview />}
-            {stage === "preprocessing" && <Preprocessing active={prep} setActive={setPrep} />}
-            {resultStage && <Results model={stage} result={result} setResult={setResult} />}
-          </motion.div>
-        </AnimatePresence>
       </div>
     </section>
   );
@@ -89,7 +102,7 @@ function Overview() {
 function Preprocessing({ active, setActive }: { active: number; setActive: (index: number) => void }) {
   const item = prepSteps[active];
   return <div className={styles.preprocessing}>
-    <div className={styles.prepNav} role="tablist" aria-label="Preprocessing steps">{prepSteps.map((step, index) => <button type="button" role="tab" aria-selected={active === index} key={step.title} onClick={() => setActive(index)}><span>0{index + 1}</span>{step.title}</button>)}</div>
+    <SegmentedControl className={styles.prepNav} label="Preprocessing steps" options={prepOptions} value={active} onChange={setActive} />
     <div className={styles.prepVisual}>
       {item.visual === "facts" && <dl className={styles.nativeInfo}><div><dt>Capacity</dt><dd>6–8 passengers</dd></div><div><dt>Propulsion</dt><dd>Dual turbofan</dd></div><div><dt>Cruise</dt><dd>200.6 m/s</dd></div><div><dt>Takeoff mass</dt><dd>6000 kg estimate</dd></div></dl>}
       {item.visual === "airfoil" && <div className={styles.airfoil}><span>NACA</span><strong>23012</strong><p>Five-digit series · 12% maximum thickness</p></div>}
@@ -102,7 +115,10 @@ function Preprocessing({ active, setActive }: { active: number; setActive: (inde
 function Results({ model, result, setResult }: { model: "inviscid" | "viscous"; result: ResultId; setResult: (id: ResultId) => void }) {
   const data = coefficients[model];
   return <div className={styles.results}>
-    <header className={styles.resultsHeader}><div><p className={styles.eyebrow}>{model} simulation</p><h3>{model === "inviscid" ? "Idealized flow response" : "Boundary-layer and wake response"}</h3></div><div className={styles.segmented} role="tablist" aria-label={`${model} result type`}>{(["pressure", "velocity", "streamlines"] as ResultId[]).map(id => <button type="button" role="tab" aria-selected={result === id} onClick={() => setResult(id)} key={id}>{id}</button>)}</div></header>
+    <header className={styles.resultsHeader}>
+      <div><p className={styles.eyebrow}>{model} simulation</p><h3>{model === "inviscid" ? "Idealized flow response" : "Boundary-layer and wake response"}</h3></div>
+      <SegmentedControl label={`${model} result type`} options={resultOptions} value={result} onChange={setResult} />
+    </header>
     <div className={styles.comparison} aria-live="polite"><figure><figcaption>0° angle of attack</figcaption><div className={styles.crop}><img src={`/images/aircraft/results/${model}-${result}.webp`} alt={`${model} ${result} result at 0 degrees angle of attack`} /></div></figure><figure><figcaption>18° angle of attack</figcaption><div className={`${styles.crop} ${styles.cropRight}`}><img src={`/images/aircraft/results/${model}-${result}.webp`} alt={`${model} ${result} result at 18 degrees angle of attack`} /></div></figure></div>
     <p className={styles.takeaway}>{takeaways[model]}</p>
     <div className={styles.coefficients} role="region" aria-label={`${model} aerodynamic coefficients`}><table><thead><tr><th>Angle</th>{angles.map(a => <th key={a}>{a}</th>)}</tr></thead><tbody><tr><th>C<sub>d</sub></th>{data.cd.map((v, i) => <td key={angles[i]}>{v}</td>)}</tr><tr><th>C<sub>l</sub></th>{data.cl.map((v, i) => <td key={angles[i]}>{v}</td>)}</tr></tbody></table></div>

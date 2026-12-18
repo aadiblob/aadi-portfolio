@@ -33,45 +33,6 @@
   text-transform: uppercase;
 }
 
-.iterationButtons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-}
-
-.iterationButtons button {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  gap: 1rem;
-  min-height: 3.7rem;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
-}
-
-.iterationButtons button:hover { border-color: rgba(255,255,255,.38); }
-.iterationButtons button strong { font-size: 1rem; font-weight: 400; }
-.iterationButtons button span {
-  justify-self: end;
-  color: var(--muted);
-  font-size: 0.61rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.iterationButtons .activeIteration {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
-}
-
-.iterationButtons .activeIteration span { color: rgba(8,8,8,.62); }
-
 .viewControl {
   min-width: 0;
   padding: 0.85rem 1rem 0.95rem;
@@ -136,33 +97,7 @@
   background: var(--bg);
 }
 
-.viewLabels {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-  margin-top: 0.55rem;
-}
-
-.viewLabels button {
-  min-height: 2.15rem;
-  padding: 0.45rem 0.55rem;
-  border: 1px solid var(--line-soft);
-  background: transparent;
-  color: var(--dim);
-  font-size: 0.61rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.viewLabels button:first-child { text-align: center; }
-.viewLabels button:last-child { text-align: center; }
-.viewLabels button:hover { border-color: rgba(255,255,255,.35); color: var(--text); }
-.viewLabels .activeView {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
+.viewLabels { margin-top: .55rem; }
 
 .viewerGrid {
   display: grid;
@@ -346,8 +281,6 @@
 @media (max-width: 620px) {
   .heading span:last-child { display: none; }
   .controls { padding-top: 1rem; }
-  .iterationButtons button { min-height: 4rem; }
-  .viewLabels button { font-size: 0.54rem; }
   .stage { height: 52svh; min-height: 25rem; }
   .data { grid-template-columns: 1fr; }
   .specs { grid-column: auto; }
